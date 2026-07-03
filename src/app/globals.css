@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a; /* Slate 900 */
+  --primary: #4f46e5; /* Indigo 600 */
+  --primary-hover: #4338ca; /* Indigo 700 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0f19; /* Deep corporate dark blue-gray */
+    --foreground: #f8fafc; /* Slate 50 */
+    --primary: #6366f1; /* Indigo 500 */
+    --primary-hover: #4f46e5; /* Indigo 600 */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Offset for shrinking fixed header */
+  height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass {
+  background-color: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+/* Visually Hidden Helper (Accessibly hidden but read by screen readers) */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Required Field Validation Cues (Modern baseline :user-invalid and :user-valid) */
+.form-input:user-invalid,
+.form-textarea:user-invalid {
+  border-color: #ef4444; /* Tailwind red-500 */
+  background-color: #fef2f2; /* Tailwind red-50 */
+}
+
+.dark .form-input:user-invalid,
+.dark .form-textarea:user-invalid {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+/* Sync display of sibling error message */
+.form-input:user-invalid ~ .error-message,
+.form-textarea:user-invalid ~ .error-message {
+  display: flex !important;
+}
+
+/* Success visual feedback on validation completion */
+.form-input:required:user-valid,
+.form-textarea:required:user-valid {
+  border-color: #10b981; /* Tailwind emerald-500 */
+}
+
+/* Scroll Animations using modern view-timeline if supported */
+@supports (view-timeline-name: --revealer) {
+  .scroll-reveal {
+    animation: fade-in-up linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 30%;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
